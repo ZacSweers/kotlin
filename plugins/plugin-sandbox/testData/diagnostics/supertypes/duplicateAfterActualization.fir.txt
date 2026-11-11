@@ -1,0 +1,29 @@
+Module: common
+FILE: common.kt
+    package foo
+
+    public abstract interface MyInterface : R|kotlin/Any| {
+        public open fun foo(): R|kotlin/Unit| {
+        }
+
+    }
+    public abstract expect interface CommonMyInterface : R|kotlin/Any| {
+    }
+    public final typealias MyInterfaceAlias = R|foo/MyInterface|
+    @R|org/jetbrains/kotlin/plugin/sandbox/MyInterfaceSupertype|() public final class WithActualizedExpectSupertype : R|foo/CommonMyInterface|, R|foo/MyInterface| {
+        public constructor(): R|foo/WithActualizedExpectSupertype| {
+            super<R|kotlin/Any|>()
+        }
+
+    }
+    @R|org/jetbrains/kotlin/plugin/sandbox/MyInterfaceSupertype|() public final class WithTypealiasSupertype : R|{foo/MyInterfaceAlias=} foo/MyInterface|, R|foo/MyInterface| {
+        public constructor(): R|foo/WithTypealiasSupertype| {
+            super<R|kotlin/Any|>()
+        }
+
+    }
+Module: platform
+FILE: platform.kt
+    package foo
+
+    public final actual typealias CommonMyInterface = R|foo/MyInterface|
