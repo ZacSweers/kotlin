@@ -1,0 +1,47 @@
+Module: lib-common
+FILE: common.kt
+    package foo
+
+    public abstract interface MyInterface : R|kotlin/Any| {
+        public open fun foo(): R|kotlin/String| {
+            ^foo String(Fail: MyInterface.foo)
+        }
+
+    }
+    public abstract expect interface CommonMyInterface : R|kotlin/Any| {
+    }
+    @R|org/jetbrains/kotlin/plugin/sandbox/MyInterfaceSupertype|() public open class WithActualizedExpectSupertype : R|foo/CommonMyInterface|, R|foo/MyInterface| {
+        public constructor(): R|foo/WithActualizedExpectSupertype| {
+            super<R|kotlin/Any|>()
+        }
+
+        public open override fun foo(): R|kotlin/String| {
+            ^foo String(O)
+        }
+
+    }
+Module: lib-platform
+FILE: platform.kt
+    package foo
+
+    public final actual typealias CommonMyInterface = R|foo/MyInterface|
+Module: main
+FILE: main.kt
+    package foo
+
+    public final class Subclass : R|foo/WithActualizedExpectSupertype| {
+        public constructor(): R|foo/Subclass| {
+            super<R|foo/WithActualizedExpectSupertype|>()
+        }
+
+        public open override fun foo(): R|kotlin/String| {
+            ^foo this@R|foo/Subclass|.super<R|foo/WithActualizedExpectSupertype|>.R|foo/WithActualizedExpectSupertype.foo|().R|kotlin/String.plus|(String(K))
+        }
+
+    }
+    public final fun test(x: R|foo/MyInterface|): R|kotlin/String| {
+        ^test R|<local>/x|.R|foo/MyInterface.foo|()
+    }
+    public final fun box(): R|kotlin/String| {
+        ^box R|foo/test|(R|foo/Subclass.Subclass|())
+    }

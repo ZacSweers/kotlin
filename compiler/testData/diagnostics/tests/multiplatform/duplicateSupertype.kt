@@ -1,6 +1,5 @@
 // RUN_PIPELINE_TILL: CODEGEN
 // IGNORE_FIR_DIAGNOSTICS
-// LATEST_LV_DIFFERENCE
 // IGNORE_DEXING
 // LANGUAGE: +MultiPlatformProjects
 // ISSUE: KT-74221
@@ -13,7 +12,7 @@ interface A {
 
 expect interface B
 
-class <!CONFLICTING_INHERITED_JVM_DECLARATIONS!>C<!> : A, <!SUPERTYPE_APPEARS_TWICE!>B<!> {}
+class C : A, <!SUPERTYPE_APPEARS_TWICE!>B<!> {}
 
 // MODULE: jvm()()(common)
 

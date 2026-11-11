@@ -15,9 +15,9 @@ expect interface CommonMyInterface
 
 typealias MyInterfaceAlias = MyInterface
 
-// The generated `MyInterface` supertype equals `CommonMyInterface` only after actualization.
-<!SUPERTYPE_APPEARS_TWICE!>@MyInterfaceSupertype
-class WithActualizedExpectSupertype : CommonMyInterface<!>
+// The generated `MyInterface` supertype equals `CommonMyInterface` only after actualization, so it is not reported.
+@MyInterfaceSupertype
+class WithActualizedExpectSupertype : CommonMyInterface
 
 // The generated `MyInterface` supertype equals a declared supertype without actualization, so it is still reported.
 <!SUPERTYPE_APPEARS_TWICE, SUPERTYPE_APPEARS_TWICE{METADATA}!>@MyInterfaceSupertype

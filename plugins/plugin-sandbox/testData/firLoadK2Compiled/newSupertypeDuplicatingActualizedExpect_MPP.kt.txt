@@ -1,0 +1,22 @@
+// FILE: common.kt
+package test
+
+@MyInterfaceSupertype
+class WithActualizedExpectSupertype : MyInterface {
+  constructor() /* primary */ {
+    super/*Any*/()
+    /* <init>() */
+
+  }
+
+}
+
+// FILE: main.kt
+package test
+
+actual typealias CommonMyInterface = MyInterface
+// FILE: myInterface.kt
+package foo
+
+interface MyInterface {
+}

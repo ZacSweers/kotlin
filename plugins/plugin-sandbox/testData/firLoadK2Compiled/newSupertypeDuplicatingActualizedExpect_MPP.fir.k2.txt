@@ -1,0 +1,6 @@
+public final typealias CommonMyInterface = R|foo/MyInterface|
+
+@R|org/jetbrains/kotlin/plugin/sandbox/MyInterfaceSupertype|() public final class WithActualizedExpectSupertype : R|{test/CommonMyInterface=} foo/MyInterface| {
+    public constructor(): R|test/WithActualizedExpectSupertype|
+
+}

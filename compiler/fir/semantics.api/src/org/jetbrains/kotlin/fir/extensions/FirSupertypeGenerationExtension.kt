@@ -25,6 +25,14 @@ abstract class FirSupertypeGenerationExtension(session: FirSession) : FirExtensi
 
     abstract fun needTransformSupertypes(declaration: FirClassLikeDeclaration): Boolean
 
+    /**
+     * Returns supertypes to add to [classLikeDeclaration] after its declared [resolvedSupertypes].
+     *
+     * This runs before expect/actual matching, so a declared `expect` supertype is seen as the `expect` class itself.
+     * If a returned supertype equals a declared `expect` supertype after actualization, the compiler drops the returned one.
+     * For example, a generated `I` is dropped for a class that declares `E`, where `expect interface E` has `actual typealias E = I`.
+     * Any other duplicate of a declared supertype is still reported as `SUPERTYPE_APPEARS_TWICE`.
+     */
     abstract fun computeAdditionalSupertypes(
         classLikeDeclaration: FirClassLikeDeclaration,
         resolvedSupertypes: List<FirResolvedTypeRef>,
