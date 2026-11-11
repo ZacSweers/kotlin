@@ -37,7 +37,7 @@ public final class Derived$Creator : java/lang/Object, android/os/Parcelable$Cre
     public java.lang.Object[] newArray(int size)
 }
 
-public final class Derived : Base {
+public final class Derived : Base, android/os/Parcelable {
     public final static android.os.Parcelable$Creator CREATOR
 
     private final int id

@@ -22,7 +22,7 @@ public final class User$Creator : java/lang/Object, android/os/Parcelable$Creato
     public java.lang.Object[] newArray(int size)
 }
 
-public final class User : AbstractUser {
+public final class User : AbstractUser, android/os/Parcelable {
     public final static android.os.Parcelable$Creator CREATOR
 
     private final int age

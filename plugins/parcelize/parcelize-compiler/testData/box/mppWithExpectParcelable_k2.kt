@@ -16,7 +16,7 @@ expect interface MyParcelable
 annotation class TriggerParcelize
 
 @TriggerParcelize
-data class <!NO_PARCELABLE_SUPERTYPE{METADATA}!>User<!>(val name: String) : MyParcelable
+data class User(val name: String) : MyParcelable
 
 // MODULE: m2-jvm()()(m1-common)
 // FILE: android.kt

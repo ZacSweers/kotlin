@@ -9,14 +9,13 @@ import org.jetbrains.kotlin.descriptors.ClassKind
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.declarations.FirClassLikeDeclaration
 import org.jetbrains.kotlin.fir.declarations.FirRegularClass
-import org.jetbrains.kotlin.fir.declarations.utils.isExpect
 import org.jetbrains.kotlin.fir.declarations.utils.isSealed
 import org.jetbrains.kotlin.fir.extensions.FirDeclarationPredicateRegistrar
 import org.jetbrains.kotlin.fir.extensions.FirSupertypeGenerationExtension
 import org.jetbrains.kotlin.fir.extensions.predicate.DeclarationPredicate
 import org.jetbrains.kotlin.fir.extensions.predicateBasedProvider
 import org.jetbrains.kotlin.fir.isMetadataCompilation
-import org.jetbrains.kotlin.fir.resolve.toClassLikeSymbol
+import org.jetbrains.kotlin.fir.resolve.fullyExpandedType
 import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.fir.types.FirResolvedTypeRef
 import org.jetbrains.kotlin.fir.types.classId
@@ -24,6 +23,14 @@ import org.jetbrains.kotlin.fir.types.constructClassLikeType
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.parcelize.ParcelizeNames.PARCELABLE_ID
 
+/**
+ * Adds `android.os.Parcelable` as a supertype of classes annotated with a Parcelize annotation. Classes in common source sets
+ * can then use `@Parcelize` without an `expect`/`actual` stand-in for `Parcelable`.
+ *
+ * The supertype is skipped when a declared supertype is `Parcelable` or a typealias to it. A declared `expect` supertype cannot
+ * be checked here, because expect/actual matching happens later. If it actualizes to `Parcelable`, the compiler drops the
+ * generated duplicate. See [FirSupertypeGenerationExtension.computeAdditionalSupertypes].
+ */
 class FirParcelizeSupertypesExtension(
     session: FirSession,
     parcelizeAnnotationFqNames: List<FqName>,
@@ -50,13 +57,11 @@ class FirParcelizeSupertypesExtension(
         resolvedSupertypes: List<FirResolvedTypeRef>,
         typeResolver: TypeResolveService,
     ): List<ConeKotlinType> {
-        // An expect supertype may actualize to Parcelable, but that mapping is not available during
-        // supertype generation.
-        val hasParcelableOrExpectSupertype = resolvedSupertypes.any { supertype ->
-            supertype.coneType.classId == PARCELABLE_ID ||
-                supertype.coneType.toClassLikeSymbol(session)?.isExpect == true
+        // A generated `Parcelable` next to a declared one is reported as SUPERTYPE_APPEARS_TWICE.
+        val declaresParcelable = resolvedSupertypes.any { supertype ->
+            supertype.coneType.fullyExpandedType(session).classId == PARCELABLE_ID
         }
-        if (hasParcelableOrExpectSupertype) return emptyList()
+        if (declaresParcelable) return emptyList()
         return listOf(PARCELABLE_ID.constructClassLikeType(emptyArray(), isMarkedNullable = false))
     }
 

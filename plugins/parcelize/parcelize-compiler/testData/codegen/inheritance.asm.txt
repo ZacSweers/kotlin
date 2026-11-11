@@ -120,7 +120,7 @@ public final class Derive1$Creator : java/lang/Object, android/os/Parcelable$Cre
     public java.lang.Object[] newArray(int size)
 }
 
-public class Derive1 : Base {
+public class Derive1 : Base, android/os/Parcelable {
     public final static android.os.Parcelable$Creator CREATOR
 
     private final int y
@@ -234,7 +234,7 @@ public final class Derive2$Creator : java/lang/Object, android/os/Parcelable$Cre
     public java.lang.Object[] newArray(int size)
 }
 
-public final class Derive2 : Derive1 {
+public final class Derive2 : Derive1, android/os/Parcelable {
     public final static android.os.Parcelable$Creator CREATOR
 
     private final double z

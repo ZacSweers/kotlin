@@ -22,7 +22,7 @@ data class CustomUser(val name: String)
 // The test harness checks common declarations again in metadata mode, where the
 // actual typealias for CommonParcelable is not available.
 @Parcelize
-data class <!NO_PARCELABLE_SUPERTYPE{METADATA}!>WrappedUser<!>(val name: String) : CommonParcelable
+data class WrappedUser(val name: String) : CommonParcelable
 
 @Parcelize
 enum class AutomaticEnum {
@@ -72,7 +72,14 @@ private inline fun <reified T : Parcelable> roundTrip(value: T): T {
     }
 }
 
+private fun Class<*>.parcelableInterfaceCount(): Int = interfaces.count { it == Parcelable::class.java }
+
 fun box(): String {
+    // `CommonParcelable` actualizes to `Parcelable`, so the compiler drops the generated `Parcelable` supertype.
+    if (WrappedUser::class.java.parcelableInterfaceCount() != 1) return "Fail: WrappedUser implements Parcelable more than once"
+    // A declared `Parcelable` supertype means Parcelize does not generate another one.
+    if (ExplicitAndroidUser::class.java.parcelableInterfaceCount() != 1) return "Fail: ExplicitAndroidUser implements Parcelable more than once"
+
     val bare = BareUser("bare")
     val custom = CustomUser("custom")
     val wrapped = WrappedUser("wrapped")

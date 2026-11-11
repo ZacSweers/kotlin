@@ -26,7 +26,7 @@ expect annotation class MyTypeParceler<T, P : MyParceler<in T>>()
 expect object SpecialStringParceler : MyParceler<String>
 
 @TriggerParcelize
-data class <!NO_PARCELABLE_SUPERTYPE{METADATA}!>User<!>(
+data class User(
     val i: Int,
     @MyTypeParceler<String, SpecialStringParceler> val s: String,
     @MyIgnore val name: String = "test",
